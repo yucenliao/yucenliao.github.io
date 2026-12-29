@@ -1,0 +1,102 @@
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0f1012);
+  --ink:light-dark(#111214,#f2f2f0);
+  --soft:light-dark(#5d6168,#a3a7ad);
+  --line:light-dark(#e6e7ea,#26282c);
+  --panel:light-dark(#f3f4f6,#18191c);
+  --accent:light-dark(#1d5cff,#7ea2ff);
+  --font:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent}
+header.scrolled{border-bottom-color:var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-weight:700;text-decoration:none;font-size:18px;letter-spacing:-.01em}
+nav ul{display:flex;gap:clamp(14px,3vw,32px);list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;color:var(--soft);font-size:15px;padding:12px 0}
+nav ul a:hover,nav ul a[aria-current]{color:var(--ink)}
+
+/* hero */
+.hero{padding-block:clamp(56px,10vw,128px) clamp(40px,6vw,72px)}
+.hero h1{font-size:clamp(40px,7vw,84px);line-height:1.02;letter-spacing:-.035em;font-weight:700;margin:0 0 28px;max-width:14ch}
+.hero .lead{font-size:clamp(19px,2.1vw,24px);line-height:1.4;max-width:34ch;margin:0 0 14px;letter-spacing:-.01em}
+.hero .sub{color:var(--soft);max-width:56ch;margin:0 0 28px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0;padding:24px 0 0;border-top:1px solid var(--line);list-style:none;font-size:15px}
+.facts b{display:block;font-size:clamp(22px,2.4vw,28px);letter-spacing:-.02em;line-height:1.2}
+.facts span{color:var(--soft)}
+
+/* sections */
+section{padding-block:clamp(48px,7vw,96px)}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:clamp(24px,3vw,40px);border-bottom:1px solid var(--line);padding-bottom:16px}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.05;letter-spacing:-.03em;margin:0;font-weight:700}
+.head p{margin:0;color:var(--soft);font-size:15px}
+
+/* selected work */
+.work{display:grid;gap:clamp(48px,6vw,88px)}
+.card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center;text-decoration:none}
+.card:nth-child(even){grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.card:nth-child(even) .txt{order:2}
+.pic{aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--tint,var(--panel));display:grid;place-items:center}
+.pic img,.pic svg{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.pic img.contain{object-fit:contain;padding:6%}
+a.card:hover .pic img,a.card:hover .pic svg{transform:scale(1.03)}
+.org{font-size:14px;color:var(--soft);margin:0 0 10px}
+.card h3{font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.025em;margin:0 0 12px;font-weight:700}
+.card .desc{margin:0 0 18px;color:var(--soft);max-width:44ch}
+.metric{display:flex;gap:24px;flex-wrap:wrap;margin:0 0 18px}
+.metric div{font-size:14px;color:var(--soft)}
+.metric b{display:block;color:var(--ink);font-size:24px;letter-spacing:-.02em}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0 0 20px;padding:0}
+.tags li{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:4px 10px;color:var(--soft)}
+.go{font-size:15px;font-weight:700;display:inline-flex;gap:6px;align-items:center}
+.go i{font-style:normal;transition:transform .25s}
+a.card:hover .go i{transform:translateX(4px)}
+.card.soon{cursor:default}
+.card.soon .pic{position:relative}
+.badge{display:inline-block;font-size:13px;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:5px 12px;color:var(--soft)}
+
+/* research */
+.pubs{list-style:none;margin:0;padding:0}
+.pubs li{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr);gap:8px 32px;padding:22px 0;border-bottom:1px solid var(--line)}
+.pubs .venue{font-weight:700}
+.pubs .venue small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.pubs h3{font-size:clamp(18px,1.8vw,21px);line-height:1.3;letter-spacing:-.01em;margin:0 0 6px;font-weight:700}
+.pubs p{margin:0;color:var(--soft);font-size:15px}
+.pubs .award{color:var(--accent);font-weight:700}
+.interests{margin:24px 0 0;color:var(--soft);font-size:15px}
+
+/* more work */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(24px,3vw,36px)}
+.mini{text-decoration:none;display:block}
+.mini .pic{aspect-ratio:3/2;margin-bottom:16px}
+.mini h3{font-size:19px;letter-spacing:-.015em;margin:0 0 6px;line-height:1.25}
+.mini p{margin:0;color:var(--soft);font-size:15px}
+a.mini:hover .pic img{transform:scale(1.03)}
+
+/* footer */
+footer{background:var(--ink);color:var(--bg);padding-block:clamp(56px,8vw,104px) 32px;margin-top:clamp(32px,5vw,64px)}
+footer h2{font-size:clamp(34px,5.4vw,64px);max-width:16ch;margin-bottom:32px}
+.contact{display:flex;flex-wrap:wrap;gap:12px 32px;list-style:none;margin:0 0 64px;padding:0;font-size:17px}
+.contact a{text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--bg) 40%,transparent);padding-bottom:2px}
+.contact a:hover{border-bottom-color:var(--bg)}
+.legal{font-size:14px;opacity:.6;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+@media(max-width:760px){
+  .card,.card:nth-child(even){grid-template-columns:minmax(0,1fr)}
+  .card:nth-child(even) .txt,.card .txt{order:2}
+  .pubs li{grid-template-columns:minmax(0,1fr)}
+  nav ul .hide-s{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
