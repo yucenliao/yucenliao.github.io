@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course scheduling usability study · Lily Liao</title>
+<meta name="description" content="Task-based usability testing of Open NCCU's course planner on desktop and mobile, by UX researcher Lily Liao.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header id="top">
+  <nav class="wrap">
+    <a class="logo" href="../index.html">Lily Liao</a>
+    <ul>
+      <li><a href="../index.html#work">Work</a></li>
+      <li><a href="../index.html#research">Research</a></li>
+      <li class="hide-s"><a href="#contact">Contact</a></li>
+      <li><a href="../resume.pdf" target="_blank" rel="noopener">Resume ↗</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="case-hero">
+    <a class="back" href="../index.html#work">← All work</a>
+    <p class="org">Open NCCU · Dec 2024 – Jan 2025</p>
+    <h1>Usability study of a course scheduling system</h1>
+    <p class="lead">Task-based testing of a student-built course planner on desktop and mobile, turned into redesign recommendations for the product team.</p>
+  </div>
+
+  <div class="cover" style="--tint:#eaf1fa"><img src="../img/course-scheduling.webp" alt="The original course search screen next to two redesigned versions" width="1400" height="821"></div>
+
+  <dl class="overview">
+    <div><dt>Role</dt><dd>UX Researcher, team of 2</dd></div>
+    <div><dt>Organisation</dt><dd>Open NCCU</dd></div>
+    <div><dt>Timeline</dt><dd>Dec 2024 – Jan 2025</dd></div>
+    <div><dt>Methods</dt><dd>Moderated usability testing, post-task interviews, preference testing</dd></div>
+    <div><dt>Tools</dt><dd>Figma</dd></div>
+  </dl>
+
+  <div class="layout" style="margin-top:clamp(40px,6vw,72px)">
+    <nav class="toc" aria-label="On this page">
+      <a href="#summary">Summary</a>
+      <a href="#context">Context</a>
+      <a href="#method">Method</a>
+      <a href="#findings">Findings</a>
+      <a href="#redesign">Redesign</a>
+      <a href="#results">Results</a>
+      <a href="#lens">Behavioural lens</a>
+      <a href="#reflection">Reflection</a>
+    </nav>
+
+    <article class="body">
+      <section id="summary">
+        <h2>Summary</h2>
+        <div class="tldr">
+          <div><b>Problem</b><span>The course planner had many features, but new users found it hard to learn, and parts of it didn't match their expectations.</span></div>
+          <div><b>What I did</b><span>Designed 4 task scenarios and tested them with 3 first-time users on desktop and mobile, then synthesised the issues into redesign recommendations.</span></div>
+          <div><b>Result</b><span>2 of 3 participants preferred the new mobile navigation. The findings were presented to the PM, designer and engineers and fed into the next iteration.</span></div>
+        </div>
+      </section>
+
+      <section id="context">
+        <h2>Context</h2>
+        <p>Open NCCU is a student-run organisation, started from the Google Developer Student Club, that builds tools "by NCCU students, for NCCU students". Its course planner lets students search courses, build draft timetables, rank their preferences and register in batches.</p>
+        <p>Before testing, we looked at who the planner had to serve.</p>
+        <div class="tbl">
+          <table>
+            <thead><tr><th></th><th>Never used a planner</th><th>Used it, but not fluent</th></tr></thead>
+            <tbody>
+              <tr><th>Pain point</th><td>Current methods are slow. LINE groups only find required courses, and the official system can't hold more than one draft.</td><td>The planner feels complex, and old habits are hard to change.</td></tr>
+              <tr><th>Need</th><td>Do everything on one site and search all departments and time slots at once.</td><td>Clearer, easier guidance.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="method">
+        <h2>Method</h2>
+        <p>We recruited <b>3 participants who had never used Open NCCU</b>, from different backgrounds, and asked each to complete four tasks on both <b>desktop and mobile</b>. After each task, we asked what they expected and where they got stuck.</p>
+        <ul class="tasks">
+          <li><b>1 · Search</b><span>Find a specific course, a required course, a time slot, a department, and a time slot within a department.</span></li>
+          <li><b>2 · Drafts</b><span>Build two versions of a timetable from the favourites list.</span></li>
+          <li><b>3 · Batch registration</b><span>Reorder preferences by dragging, then register in one go.</span></li>
+          <li><b>4 · Course map</b><span>Switch department maps and mark courses already completed.</span></li>
+        </ul>
+      </section>
+
+      <section id="findings">
+        <h2>Findings</h2>
+        <div class="finding"><span class="n">1</span><div><h3 style="margin-top:0">People skip tutorials, then get lost</h3><p>Participants skipped the onboarding tutorial and later had to go back to it to finish their tasks.</p></div></div>
+        <div class="finding"><span class="n">2</span><div><h3 style="margin-top:0">Key controls weren't discoverable</h3><p>Participants missed the time and department filters and read grey blocks as disabled. Pagination arrows went unnoticed.</p></div></div>
+        <div class="finding"><span class="n">3</span><div><h3 style="margin-top:0">Search didn't behave as expected</h3><p>Full-width and half-width characters broke keyword search, and switching to multi-filter search cleared the keyword the user had typed.</p></div></div>
+        <div class="finding"><span class="n">4</span><div><h3 style="margin-top:0">The model didn't match users' mental model</h3><p>Users expected to drag a course straight into a draft without favouriting it first. "My required courses" was too small to find, and warning icons on the timetable confused people and kept nagging about duplicates.</p></div></div>
+        <div class="finding"><span class="n">5</span><div><h3 style="margin-top:0">Mobile hid the content</h3><p>The bottom sheet covered too much of the course list, and a magnifier icon was ambiguous as a search button.</p></div></div>
+      </section>
+
+      <section id="redesign">
+        <h2>Redesign</h2>
+        <p>The clearest change was on mobile: the bottom tab bar moved into a top menu, so the course list gets the full screen. Drag the handle to compare.</p>
+        <div class="ba" id="ba" style="--p:50%">
+          <img src="../img/course/before.webp" alt="Original mobile course search with a bottom tab bar" width="620" height="1050">
+          <img class="after" src="../img/course/after.webp" alt="Redesigned mobile course search with navigation moved to a top menu" width="620" height="1050">
+          <span class="lab l1">Before</span><span class="lab l2">After</span>
+          <div class="bar"></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
+        </div>
+        <p style="text-align:center;font-size:14px;color:var(--soft);margin-top:0">The interface is in Traditional Chinese, as used by NCCU students.</p>
+
+        <h3>Other recommendations</h3>
+        <ul class="recs">
+          <li><b>Drag to select time ranges</b> in the time grid, instead of clicking one cell at a time.</li>
+          <li><b>One "+" button</b> in the favourites list that opens a Draft 1 / 2 / 3 picker, with Draft 1 as the default.</li>
+          <li><b>Sort programmes</b> as Bachelor → Master → PhD within each department.</li>
+          <li><b>Replace the static tutorial</b> with a step-by-step guided walkthrough.</li>
+          <li><b>On mobile, move search to the top</b> and let the bottom sheet collapse completely.</li>
+          <li><b>Turn the segmented control into a swipeable page switch</b> on mobile.</li>
+          <li><b>Redefine when warning icons appear</b> and explain them in one place.</li>
+        </ul>
+
+        <figure>
+          <img src="../img/course/time-grid.webp" alt="Weekly time grid with a dragged selection across several hours" width="1100" height="800" loading="lazy">
+          <figcaption>Selecting a long time range took many clicks. Dragging selects the whole range at once.</figcaption>
+        </figure>
+        <figure>
+          <img src="../img/course/drafts.webp" alt="Favourites list with a plus button on each course" width="1200" height="588" loading="lazy">
+          <figcaption>Participants didn't know how to add a course to Draft 2 or what "+" meant. One "+" now opens a draft picker.</figcaption>
+        </figure>
+      </section>
+
+      <section id="results">
+        <h2>Results</h2>
+        <div class="stats">
+          <div><b>2 of 3</b><span>preferred the new mobile navigation</span></div>
+          <div><b>4.5 · 4.5 · 3</b><span>overall ratings out of 5</span></div>
+        </div>
+        <p class="quote">"Cleaner, and the old version covers the course list."</p>
+        <p>The report went to the PM, designer and engineers, and its recommendations fed into the planner's next iteration.</p>
+      </section>
+
+      <section id="lens">
+        <h2>Behavioural lens</h2>
+        <ul>
+          <li><b>Defaults matter.</b> Adding a course to Draft 1 by default removes a step users didn't expect to take.</li>
+          <li><b>Signifiers.</b> Grey looked disabled, and a magnifier looked like "search", not "submit". Small visual cues decided whether people found a feature at all.</li>
+          <li><b>Habit.</b> Experienced users resisted the new layout until it clearly saved them effort.</li>
+        </ul>
+      </section>
+
+      <section id="reflection">
+        <h2>Reflection</h2>
+        <ul>
+          <li>Three participants were enough to surface the biggest learnability problems, but not to tell how common each one was. Next time I would add task success rates, time on task and a SUS score, so results can be compared across iterations.</li>
+          <li>Presenting to the PM, designer and engineers taught me to frame every finding as a decision the team can act on, not just a list of problems.</li>
+          <li>This study shaped how I ran research for PassO a few months later, where I combined surveys, interviews and analytics.</li>
+        </ul>
+      </section>
+
+      <a class="next" href="https://lilyliyyy.framer.website/projects/careermonth" target="_blank" rel="noopener"><span>Next project</span><b>PassO: rebuilding a campus-wide digital stamp card ↗</b></a>
+    </article>
+  </div>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's talk about research, design or graduate study.</h2>
+    <ul class="contact">
+      <li><a href="mailto:yucenliao0411@gmail.com">yucenliao0411@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/yu-cen-liao" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+      <li><a href="https://medium.com/@yucenliao0411" target="_blank" rel="noopener">Medium ↗</a></li>
+      <li><a href="../resume.pdf" target="_blank" rel="noopener">Resume ↗</a></li>
+    </ul>
+    <div class="legal"><span>© 2026 Lily (Yu-Cen) Liao</span><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+
+<script>
+{
+  const h = document.querySelector('header');
+  const on = () => h.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', on, { passive: true });
+  on();
+
+  const ba = document.getElementById('ba');
+  const r = ba.querySelector('input');
+  r.addEventListener('input', () => ba.style.setProperty('--p', r.value + '%'));
+
+  const links = [...document.querySelectorAll('.toc a')];
+  const io = new IntersectionObserver(es => {
+    for (const e of es) if (e.isIntersecting) {
+      links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+    }
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  document.querySelectorAll('.body section').forEach(s => io.observe(s));
+}
+</script>
+</body>
+</html>
